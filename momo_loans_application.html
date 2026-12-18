@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOMO LOANS - Personal Loan Application</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #063b52;
+      --bg-bottom: #0a4f6b;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --inner-card-bg: rgba(0, 48, 69, 0.55);
+      --momo-yellow: #ffcc00;
+      --momo-yellow-hover: #ffd633;
+      --text-primary: #ffffff;
+      --text-secondary: #b0d0dc;
+      --dark-text: #003b54;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #08455f 50%, var(--bg-bottom) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card styles */
+    .glass-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nested-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+    }
+
+    .summary-box {
+      background-color: var(--inner-card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    /* Form Controls */
+    .momo-input,
+    .momo-select {
+      width: 100%;
+      background-color: rgba(0, 56, 80, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .momo-input::placeholder {
+      color: #88afc0;
+    }
+
+    .momo-input:focus,
+    .momo-select:focus {
+      border-color: var(--momo-yellow);
+      background-color: rgba(0, 56, 80, 0.8);
+      box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.18);
+    }
+
+    .momo-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b0d0dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .momo-select option {
+      background-color: #004561;
+      color: #ffffff;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom Range Sliders */
+    .momo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .momo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #004c6c;
+      border: 2px solid #3c8aa8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .momo-slider::-webkit-slider-thumb:hover,
+    .momo-slider:active::-webkit-slider-thumb {
+      transform: scale(1.1);
+      border-color: var(--momo-yellow);
+    }
+
+    .momo-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #004c6c;
+      border: 2px solid #3c8aa8;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .momo-slider::-moz-range-thumb:hover,
+    .momo-slider:active::-moz-range-thumb {
+      transform: scale(1.1);
+      border-color: var(--momo-yellow);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--momo-yellow);
+      color: var(--dark-text);
+      font-weight: 700;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(255, 204, 0, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--momo-yellow-hover);
+      box-shadow: 0 6px 18px rgba(255, 204, 0, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: rgba(0, 56, 80, 0.55);
+      color: #ffffff;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Icon circle badge */
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(45, 130, 145, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Smooth step transitions */
+    .step-panel {
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    /* Inline toast error message */
+    .toast-error {
+      background-color: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+
+    <!-- ==================== HEADER (Steps 1 & 2) ==================== -->
+    <header id="app-header" class="mb-6">
+      <!-- MoMo from MTN Logo Badge -->
+      <div class="flex justify-center mb-5">
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl" style="background-color: rgba(0, 56, 82, 0.65); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+          <!-- Stylized Dark Blue Rounded Square Icon -->
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(145deg, #003e66 0%, #002944 100%); border-bottom: 3px solid #ffcc00; box-shadow: 0 3px 8px rgba(0,0,0,0.35);">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.5 6C13.5 9.5 8.5 14 7 18.5C11 16.5 14.5 17 16.5 19.5C18.5 22 20 25 22.5 26C21 20.5 21 15 24 9.5C22.2 8.2 20.3 7 18.5 6Z" fill="#ffcc00"/>
+              <circle cx="15" cy="14" r="2.2" fill="#003e66"/>
+              <path d="M8 15C10.5 11.2 14.2 8.4 17.5 6.8" stroke="#ffcc00" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Brand Text -->
+          <div class="flex flex-col leading-none">
+            <span class="text-2xl font-extrabold tracking-tight" style="color: #ffcc00; letter-spacing: -0.02em;">MoMo</span>
+            <span class="text-[11px] font-bold tracking-wide mt-0.5" style="color: #ffcc00;">from MTN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Heading -->
+      <div class="text-center mb-6">
+        <h1 class="text-3xl sm:text-[34px] font-extrabold tracking-wide uppercase" style="color: var(--momo-yellow);">
+          MOMO LOANS
+        </h1>
+        <p class="text-[15px] mt-1.5" style="color: var(--text-secondary);">
+          Apply for a personal loan in two simple steps
+        </p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-[13px] font-medium mb-2">
+          <span id="progress-step-text" class="text-white">Step 1 of 5</span>
+          <span id="progress-label-text" style="color: var(--text-secondary);">Personal details &amp; loan</span>
+        </div>
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: rgba(255, 255, 255, 0.16);">
+          <div id="progress-bar-fill" class="h-full rounded-full transition-all duration-300 ease-out" style="width: 20%; background-color: var(--momo-yellow);"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== STEP 1: Personal details & loan ==================== -->
+    <section id="step-1" class="step-panel glass-card p-5 sm:p-6">
+      <!-- Card Header -->
+      <div class="flex items-start gap-3.5 mb-6">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-[18px] font-semibold text-white leading-snug">Personal details &amp; loan</h2>
+          <p class="text-[13.5px] mt-0.5 leading-relaxed" style="color: var(--text-secondary);">
+            Tell us about yourself and choose your loan terms.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 1 Error Banner -->
+      <div id="step-1-error" class="toast-error mb-4 hidden" role="alert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="step-1-error-text">Please complete all required fields.</span>
+      </div>
+
+      <!-- Form Fields -->
+      <form id="step-1-form" novalidate class="space-y-4">
+        <!-- Full Name -->
+        <div>
+          <label for="full-name" class="block text-[14px] font-medium text-white mb-1.5">Full name</label>
+          <input
+            type="text"
+            id="full-name"
+            class="momo-input"
+            placeholder="Jane Doe"
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- Email Address -->
+        <div>
+          <label for="email-address" class="block text-[14px] font-medium text-white mb-1.5">Email address</label>
+          <input
+            type="email"
+            id="email-address"
+            class="momo-input"
+            placeholder="jane@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Date of Birth -->
+        <div>
+          <label class="block text-[14px] font-medium text-white mb-1.5">Date of birth</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <select id="dob-day" class="momo-select" aria-label="Day">
+              <option value="">Day</option>
+            </select>
+            <select id="dob-month" class="momo-select" aria-label="Month">
+              <option value="">Month</option>
+            </select>
+            <select id="dob-year" class="momo-select" aria-label="Year">
+              <option value="">Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Monthly Income -->
+        <div>
+          <label for="monthly-income" class="block text-[14px] font-medium text-white mb-1.5">Monthly income (RWF)</label>
+          <input
+            type="number"
+            id="monthly-income"
+            class="momo-input"
+            placeholder="500000"
+            min="0"
+            step="1000"
+            inputmode="numeric"
+          />
+        </div>
+
+        <!-- Loan Calculator Nested Card -->
+        <div class="nested-card p-4 sm:p-5 mt-5">
+          <div class="flex items-center gap-2.5 mb-5">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="16" y1="14" x2="16" y2="18"></line>
+              <path d="M16 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M8 14h.01"></path>
+              <path d="M12 18h.01"></path>
+              <path d="M8 18h.01"></path>
+            </svg>
+            <h3 class="text-[16px] font-semibold text-white">Loan calculator</h3>
+          </div>
+
+          <!-- Loan Amount Slider -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2.5">
+              <label for="loan-amount-slider" class="text-[14px] text-white">Loan amount</label>
+              <span id="loan-amount-display" class="text-[15.5px] font-bold" style="color: var(--momo-yellow);">RWF 2,000,000</span>
+            </div>
+            <input
+              type="range"
+              id="loan-amount-slider"
+              class="momo-slider"
+              min="5000"
+              max="5000000"
+              step="5000"
+              value="2000000"
+            />
+            <div class="flex items-center justify-between text-[12px] mt-1.5" style="color: var(--text-secondary);">
+              <span>RWF 5,000</span>
+              <span>RWF 5,000,000</span>
+            </div>
+          </div>
+
+          <!-- Repayment Term Slider -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2.5">
+              <label for="loan-term-slider" class="text-[14px] text-white">Repayment term</label>
+              <span id="loan-term-display" class="text-[15.5px] font-bold" style="color: var(--momo-yellow);">12 months</span>
+            </div>
+            <input
+              type="range"
+              id="loan-term-slider"
+              class="momo-slider"
+              min="1"
+              max="12"
+              step="1"
+              value="12"
+            />
+            <div class="flex items-center justify-between text-[12px] mt-1.5" style="color: var(--text-secondary);">
+              <span>1 month</span>
+              <span>12 months</span>
+            </div>
+          </div>
+
+          <!-- Summary Box -->
+          <div class="summary-box p-4 space-y-3.5">
+            <div>
+              <div class="text-[12.5px]" style="color: var(--text-secondary);">Monthly payment</div>
+              <div id="calc-monthly-payment" class="text-[20px] font-bold text-white leading-tight mt-0.5">RWF 174,810</div>
+            </div>
+            <div>
+              <div class="text-[12.5px]" style="color: var(--text-secondary);">Total interest</div>
+              <div id="calc-total-interest" class="text-[20px] font-bold text-white leading-tight mt-0.5">RWF 97,723</div>
+            </div>
+            <div>
+              <div class="text-[12.5px]" style="color: var(--text-secondary);">Total repayment</div>
+              <div id="calc-total-repayment" class="text-[20px] font-bold text-white leading-tight mt-0.5">RWF 2,097,723</div>
+            </div>
+          </div>
+
+          <p class="text-[12px] mt-3.5 leading-relaxed" style="color: var(--text-secondary);">
+            Estimated at 8.9% APR. Final rates may vary based on eligibility.
+          </p>
+        </div>
+
+        <!-- Continue Button (Right Aligned) -->
+        <div class="flex justify-end pt-3">
+          <button
+            type="submit"
+            id="btn-continue"
+            class="btn-primary px-7 py-3 text-[15px] inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== STEP 2: Phone & MoMo PIN ==================== -->
+    <section id="step-2" class="step-panel glass-card p-5 sm:p-6 hidden">
+      <!-- Card Header -->
+      <div class="flex items-start gap-3.5 mb-6">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-[18px] font-semibold text-white leading-snug">Phone &amp; MoMo PIN</h2>
+          <p class="text-[13.5px] mt-0.5 leading-relaxed" style="color: var(--text-secondary);">
+            Verify your identity with your phone and MoMo PIN.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 Error Banner -->
+      <div id="step-2-error" class="toast-error mb-4 hidden" role="alert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="step-2-error-text">Please enter a valid MoMo number and PIN.</span>
+      </div>
+
+      <form id="step-2-form" novalidate class="space-y-5">
+        <!-- Phone Number -->
+        <div>
+          <div class="grid grid-cols-[78px_1fr] gap-2.5 items-end">
+            <div class="col-span-2 mb-1 pl-[88px]">
+              <label for="phone-number" class="block text-[13.5px] font-medium text-white leading-snug">
+                Phone number <span style="color: var(--text-secondary); font-weight: 400;">(only MoMo number accepted)</span>
+              </label>
+            </div>
+            <div
+              class="momo-input flex items-center justify-center font-semibold text-white select-none"
+              style="padding-left: 8px; padding-right: 8px;"
+            >
+              +250
+            </div>
+            <input
+              type="tel"
+              id="phone-number"
+              class="momo-input"
+              placeholder="771234567"
+              inputmode="numeric"
+              maxlength="9"
+              autocomplete="tel-national"
+            />
+          </div>
+        </div>
+
+        <!-- MoMo PIN -->
+        <div>
+          <label for="momo-pin" class="block text-[14px] font-medium text-white mb-1.5">MoMo PIN</label>
+          <input
+            type="password"
+            id="momo-pin"
+            class="momo-input tracking-[0.25em]"
+            placeholder="•••••"
+            maxlength="5"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <p class="text-[12.5px] mt-2 leading-relaxed" style="color: var(--text-secondary);">
+            Your MoMo PIN is used only to verify this application and is never stored on this device.
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="space-y-3 pt-2">
+          <button
+            type="submit"
+            id="btn-submit"
+            class="btn-primary w-full py-3.5 text-[15px] cursor-pointer"
+          >
+            Continue
+          </button>
+
+          <button
+            type="button"
+            id="btn-back-2"
+            class="btn-secondary w-full py-3 text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== STEP 3: SMS Verification Notice ==================== -->
+    <section id="step-3" class="step-panel glass-card p-5 sm:p-6 hidden">
+      <!-- Card Header -->
+      <div class="flex items-start gap-3.5 mb-5">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-[18px] font-semibold text-white leading-snug">Check your SMS</h2>
+          <p class="text-[13.5px] mt-0.5 leading-relaxed" style="color: var(--text-secondary);">
+            We sent a verification message to your MoMo phone number.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-[14px] text-white leading-relaxed mb-4">
+        Please check your SMS inbox for a message from the <strong>MoMo app</strong> starting with:
+      </p>
+
+      <!-- Styled SMS Preview Box -->
+      <div class="summary-box p-4 mb-5 relative overflow-hidden" style="border-left: 3px solid var(--momo-yellow);">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--momo-yellow);">MoMo App &bull; SMS</span>
+          <span class="text-[11px]" style="color: var(--text-secondary);">Just now</span>
+        </div>
+        <p class="text-[13.5px] text-white leading-relaxed italic">
+          "Y'ello.Please note!This confidential code....."
+        </p>
+      </div>
+
+      <!-- Subtle Checking Indicator -->
+      <div class="flex items-center gap-2.5 text-[13px] mb-6 px-3.5 py-2.5 rounded-lg" style="background-color: rgba(255, 204, 0, 0.08); color: var(--text-secondary);">
+        <svg class="spinner shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+        </svg>
+        <span>Waiting for you to review the SMS message...</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="space-y-3">
+        <button
+          type="button"
+          id="btn-continue-3"
+          class="btn-primary w-full py-3.5 text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>I've received the SMS</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btn-back-3"
+          class="btn-secondary w-full py-3 text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: Confirm MoMo PIN ==================== -->
+    <section id="step-4" class="step-panel glass-card p-5 sm:p-6 hidden">
+      <!-- Card Header -->
+      <div class="flex items-start gap-3.5 mb-6">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-[18px] font-semibold text-white leading-snug">Confirm MoMo PIN</h2>
+          <p class="text-[13.5px] mt-0.5 leading-relaxed" style="color: var(--text-secondary);">
+            Please re-enter your MoMo PIN to confirm your identity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4 Error Banner -->
+      <div id="step-4-error" class="toast-error mb-4 hidden" role="alert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="step-4-error-text">PINs do not match. Please try again.</span>
+      </div>
+
+      <form id="step-4-form" novalidate class="space-y-5">
+        <div>
+          <label for="confirm-pin" class="block text-[14px] font-medium text-white mb-1.5">Re-enter MoMo PIN</label>
+          <input
+            type="password"
+            id="confirm-pin"
+            class="momo-input tracking-[0.25em]"
+            placeholder="•••••"
+            maxlength="5"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <p class="text-[12.5px] mt-2 leading-relaxed" style="color: var(--text-secondary);">
+            Must match the MoMo PIN you entered in Step 2.
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="space-y-3 pt-2">
+          <button
+            type="submit"
+            id="btn-confirm-pin"
+            class="btn-primary w-full py-3.5 text-[15px] cursor-pointer"
+          >
+            Verify &amp; Continue
+          </button>
+
+          <button
+            type="button"
+            id="btn-back-4"
+            class="btn-secondary w-full py-3 text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== STEP 5: Enter 4-Digit OTP ==================== -->
+    <section id="step-5" class="step-panel glass-card p-5 sm:p-6 hidden">
+      <!-- Card Header -->
+      <div class="flex items-start gap-3.5 mb-6">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-[18px] font-semibold text-white leading-snug">Enter OTP Code</h2>
+          <p class="text-[13.5px] mt-0.5 leading-relaxed" style="color: var(--text-secondary);">
+            Enter the 4-digit OTP code sent to your MoMo app.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 5 Error Banner -->
+      <div id="step-5-error" class="toast-error mb-4 hidden" role="alert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="step-5-error-text">Please enter all 4 digits of your OTP code.</span>
+      </div>
+
+      <form id="step-5-form" novalidate class="space-y-5">
+        <!-- 4 Individual Digit Boxes -->
+        <div class="flex justify-center gap-3 my-2">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit momo-input w-14 h-14 text-center text-2xl font-bold p-0" aria-label="OTP digit 1" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit momo-input w-14 h-14 text-center text-2xl font-bold p-0" aria-label="OTP digit 2" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit momo-input w-14 h-14 text-center text-2xl font-bold p-0" aria-label="OTP digit 3" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit momo-input w-14 h-14 text-center text-2xl font-bold p-0" aria-label="OTP digit 4" />
+        </div>
+
+        <!-- Resend Code Timer / Link -->
+        <div class="text-center text-[13.5px]" style="color: var(--text-secondary);">
+          Didn't receive the code?
+          <button type="button" id="btn-resend-otp" class="font-semibold ml-1 underline underline-offset-4 cursor-pointer disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed" style="color: var(--momo-yellow);" disabled>
+            Resend in <span id="otp-timer">30</span>s
+          </button>
+        </div>
+
+        <!-- Buttons -->
+        <div class="space-y-3 pt-2">
+          <button
+            type="submit"
+            id="btn-verify-otp"
+            class="btn-primary w-full py-3.5 text-[15px] cursor-pointer"
+          >
+            Submit application
+          </button>
+
+          <button
+            type="button"
+            id="btn-back-5"
+            class="btn-secondary w-full py-3 text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== FINAL SCREEN: Processing & Eligibility Result ==================== -->
+    <section id="step-6" class="step-panel glass-card p-6 sm:p-7 my-auto hidden">
+      <!-- Phase A: Checking Eligibility (2 seconds) -->
+      <div id="eligibility-loading" class="text-center">
+        <div class="flex justify-center mb-5">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background-color: rgba(45, 130, 145, 0.32);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="text-[22px] font-bold text-white mb-2">Checking your eligibility...</h2>
+        <p class="text-[14px] leading-relaxed mb-6" style="color: var(--text-secondary);">
+          We're reviewing your application details and monthly income. This only takes a moment.
+        </p>
+
+        <div class="summary-box p-4 sm:p-5 text-left space-y-3 mb-6">
+          <div class="flex items-center justify-between text-[14.5px]">
+            <span style="color: var(--text-secondary);">Loan amount</span>
+            <span id="proc-loan-amount" class="font-semibold text-white">RWF 2,000,000</span>
+          </div>
+          <div class="flex items-center justify-between text-[14.5px]">
+            <span style="color: var(--text-secondary);">Monthly payment</span>
+            <span id="proc-monthly-payment" class="font-semibold text-white">RWF 174,810</span>
+          </div>
+          <div class="flex items-center justify-between text-[14.5px]">
+            <span style="color: var(--text-secondary);">Term</span>
+            <span id="proc-term" class="font-semibold text-white">12 months</span>
+          </div>
+          <div class="flex items-center justify-between text-[14.5px]">
+            <span style="color: var(--text-secondary);">Reference</span>
+            <span id="proc-reference" class="font-mono font-semibold text-white tracking-wide">a8bd4cef</span>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center justify-center gap-2.5 text-[14px] font-medium" style="color: var(--text-secondary);">
+          <svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+          </svg>
+          <span>Processing...</span>
+        </div>
+      </div>
+
+      <!-- Phase B: Eligibility Result -->
+      <div id="eligibility-result" class="text-center hidden">
+        <div class="flex justify-center mb-4">
+          <div id="result-icon-bg" class="w-16 h-16 rounded-full flex items-center justify-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <h2 id="result-title" class="text-[24px] font-bold text-white mb-2">You're Eligible!</h2>
+        <p id="result-message" class="text-[14px] leading-relaxed mb-6" style="color: var(--text-secondary);">
+          Congratulations! Your requested loan meets our affordability criteria.
+        </p>
+
+        <!-- Complete Summary Table -->
+        <div class="summary-box p-4 sm:p-5 text-left space-y-3 mb-6">
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Applicant</span>
+            <span id="res-name" class="font-semibold text-white text-right">Jane Doe</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Phone</span>
+            <span id="res-phone" class="font-semibold text-white text-right">+250 771234567</span>
+          </div>
+          <div class="border-t my-1" style="border-color: rgba(255,255,255,0.08);"></div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Loan amount</span>
+            <span id="res-loan-amount" class="font-semibold text-white">RWF 2,000,000</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Monthly payment</span>
+            <span id="res-monthly-payment" class="font-semibold text-white">RWF 174,810</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Term</span>
+            <span id="res-term" class="font-semibold text-white">12 months</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Monthly income</span>
+            <span id="res-income" class="font-semibold text-white">RWF 500,000</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Debt-to-Income</span>
+            <span id="res-dti" class="font-semibold text-white">35.0%</span>
+          </div>
+          <div class="flex items-center justify-between text-[14px]">
+            <span style="color: var(--text-secondary);">Reference ID</span>
+            <span id="res-reference" class="font-mono font-semibold text-white tracking-wide">a8bd4cef</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-restart"
+          class="btn-primary w-full py-3.5 text-[15px] cursor-pointer"
+        >
+          Start New Application
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Constants
+      const APR = 0.089; // 8.9% APR
+      const MONTHLY_RATE = APR / 12;
+
+      // DOM Elements
+      const appHeader = document.getElementById('app-header');
+      const progressStepText = document.getElementById('progress-step-text');
+      const progressLabelText = document.getElementById('progress-label-text');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+
+      const stepSections = {
+        1: document.getElementById('step-1'),
+        2: document.getElementById('step-2'),
+        3: document.getElementById('step-3'),
+        4: document.getElementById('step-4'),
+        5: document.getElementById('step-5'),
+        6: document.getElementById('step-6')
+      };
+
+      const step1Form = document.getElementById('step-1-form');
+      const step2Form = document.getElementById('step-2-form');
+      const step4Form = document.getElementById('step-4-form');
+      const step5Form = document.getElementById('step-5-form');
+
+      const step1Error = document.getElementById('step-1-error');
+      const step1ErrorText = document.getElementById('step-1-error-text');
+      const step2Error = document.getElementById('step-2-error');
+      const step2ErrorText = document.getElementById('step-2-error-text');
+      const step4Error = document.getElementById('step-4-error');
+      const step4ErrorText = document.getElementById('step-4-error-text');
+      const step5Error = document.getElementById('step-5-error');
+      const step5ErrorText = document.getElementById('step-5-error-text');
+
+      // Inputs Step 1
+      const fullNameInput = document.getElementById('full-name');
+      const emailInput = document.getElementById('email-address');
+      const dobDaySelect = document.getElementById('dob-day');
+      const dobMonthSelect = document.getElementById('dob-month');
+      const dobYearSelect = document.getElementById('dob-year');
+      const incomeInput = document.getElementById('monthly-income');
+
+      // Calculator Elements
+      const amountSlider = document.getElementById('loan-amount-slider');
+      const termSlider = document.getElementById('loan-term-slider');
+      const amountDisplay = document.getElementById('loan-amount-display');
+      const termDisplay = document.getElementById('loan-term-display');
+      const monthlyPaymentEl = document.getElementById('calc-monthly-payment');
+      const totalInterestEl = document.getElementById('calc-total-interest');
+      const totalRepaymentEl = document.getElementById('calc-total-repayment');
+
+      // Inputs Step 2, 4, 5
+      const phoneInput = document.getElementById('phone-number');
+      const pinInput = document.getElementById('momo-pin');
+      const confirmPinInput = document.getElementById('confirm-pin');
+      const otpInputs = Array.from(document.querySelectorAll('.otp-digit'));
+      const btnResendOtp = document.getElementById('btn-resend-otp');
+      const otpTimerSpan = document.getElementById('otp-timer');
+
+      // Navigation Buttons
+      const btnBack2 = document.getElementById('btn-back-2');
+      const btnContinue3 = document.getElementById('btn-continue-3');
+      const btnBack3 = document.getElementById('btn-back-3');
+      const btnBack4 = document.getElementById('btn-back-4');
+      const btnBack5 = document.getElementById('btn-back-5');
+      const btnRestart = document.getElementById('btn-restart');
+
+      // Step 6 (Eligibility) Elements
+      const eligibilityLoading = document.getElementById('eligibility-loading');
+      const eligibilityResult = document.getElementById('eligibility-result');
+      const procLoanAmount = document.getElementById('proc-loan-amount');
+      const procMonthlyPayment = document.getElementById('proc-monthly-payment');
+      const procTerm = document.getElementById('proc-term');
+      const procReference = document.getElementById('proc-reference');
+
+      const resultIconBg = document.getElementById('result-icon-bg');
+      const resultTitle = document.getElementById('result-title');
+      const resultMessage = document.getElementById('result-message');
+      const resName = document.getElementById('res-name');
+      const resPhone = document.getElementById('res-phone');
+      const resLoanAmount = document.getElementById('res-loan-amount');
+      const resMonthlyPayment = document.getElementById('res-monthly-payment');
+      const resTerm = document.getElementById('res-term');
+      const resIncome = document.getElementById('res-income');
+      const resDti = document.getElementById('res-dti');
+      const resReference = document.getElementById('res-reference');
+
+      // App State
+      let storedPin = '';
+      let otpTimerInterval = null;
+      let eligibilityTimeout = null;
+      let loanState = {
+        amount: 2000000,
+        term: 12,
+        monthlyPayment: 174810,
+        totalInterest: 97723,
+        totalRepayment: 2097723
+      };
+
+      const stepMeta = {
+        1: { label: 'Personal details & loan', pct: '20%' },
+        2: { label: 'Phone & MoMo PIN', pct: '40%' },
+        3: { label: 'SMS verification', pct: '60%' },
+        4: { label: 'Confirm MoMo PIN', pct: '80%' },
+        5: { label: 'Enter OTP code', pct: '100%' }
+      };
+
+      // Format number as RWF currency string
+      function formatRWF(num) {
+        return 'RWF ' + Math.round(num).toLocaleString('en-US');
+      }
+
+      // Generate random 8-character lowercase hex reference
+      function generateReference() {
+        const chars = '0123456789abcdef';
+        let ref = '';
+        for (let i = 0; i < 8; i++) {
+          ref += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return ref;
+      }
+
+      // Populate Date of Birth Dropdowns
+      function populateDOB() {
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          dobDaySelect.appendChild(opt);
+        }
+
+        const months = [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ];
+        months.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx + 1;
+          opt.textContent = m;
+          dobMonthSelect.appendChild(opt);
+        });
+
+        for (let y = 2008; y >= 1940; y--) {
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = y;
+          dobYearSelect.appendChild(opt);
+        }
+      }
+
+      // Update range slider filled track gradient
+      function updateSliderTrack(slider) {
+        const min = parseFloat(slider.min);
+        const max = parseFloat(slider.max);
+        const val = parseFloat(slider.value);
+        const percent = ((val - min) / (max - min)) * 100;
+        slider.style.background = `linear-gradient(to right, #ffcc00 0%, #ffcc00 ${percent}%, rgba(255, 255, 255, 0.18) ${percent}%, rgba(255, 255, 255, 0.18) 100%)`;
+      }
+
+      // Calculate Loan Amortization at 8.9% APR
+      function calculateLoan() {
+        const principal = parseFloat(amountSlider.value);
+        const n = parseInt(termSlider.value, 10);
+        const r = MONTHLY_RATE;
+
+        const factor = Math.pow(1 + r, n);
+        const monthlyPaymentExact = (principal * r * factor) / (factor - 1);
+        const totalRepaymentExact = monthlyPaymentExact * n;
+        const totalInterestExact = totalRepaymentExact - principal;
+
+        const monthlyPayment = Math.round(monthlyPaymentExact);
+        const totalRepayment = Math.round(totalRepaymentExact);
+        const totalInterest = Math.round(totalInterestExact);
+
+        loanState = {
+          amount: principal,
+          term: n,
+          monthlyPayment,
+          totalInterest,
+          totalRepayment
+        };
+
+        amountDisplay.textContent = formatRWF(principal);
+        termDisplay.textContent = n === 1 ? '1 month' : `${n} months`;
+        monthlyPaymentEl.textContent = formatRWF(monthlyPayment);
+        totalInterestEl.textContent = formatRWF(totalInterest);
+        totalRepaymentEl.textContent = formatRWF(totalRepayment);
+
+        updateSliderTrack(amountSlider);
+        updateSliderTrack(termSlider);
+      }
+
+      // Show inline validation error
+      function showError(container, textEl, message) {
+        textEl.textContent = message;
+        container.classList.remove('hidden');
+      }
+
+      // Start OTP 30-second countdown timer
+      function startOtpTimer() {
+        if (otpTimerInterval) clearInterval(otpTimerInterval);
+        let seconds = 30;
+        btnResendOtp.disabled = true;
+        btnResendOtp.innerHTML = `Resend in <span id="otp-timer">${seconds}</span>s`;
+
+        otpTimerInterval = setInterval(() => {
+          seconds--;
+          const timerEl = document.getElementById('otp-timer');
+          if (seconds > 0 && timerEl) {
+            timerEl.textContent = seconds;
+          } else {
+            clearInterval(otpTimerInterval);
+            btnResendOtp.disabled = false;
+            btnResendOtp.textContent = 'Resend code';
+          }
+        }, 1000);
+      }
+
+      // Run Eligibility Check & Show Result
+      function runEligibilityCheck() {
+        const refId = generateReference();
+        const termText = loanState.term === 1 ? '1 month' : `${loanState.term} months`;
+
+        // Populate processing screen
+        procLoanAmount.textContent = formatRWF(loanState.amount);
+        procMonthlyPayment.textContent = formatRWF(loanState.monthlyPayment);
+        procTerm.textContent = termText;
+        procReference.textContent = refId;
+
+        eligibilityLoading.classList.remove('hidden');
+        eligibilityResult.classList.add('hidden');
+
+        if (eligibilityTimeout) clearTimeout(eligibilityTimeout);
+        eligibilityTimeout = setTimeout(() => {
+          const income = parseFloat(incomeInput.value) || 0;
+          const dti = income > 0 ? (loanState.monthlyPayment / income) * 100 : 100;
+          const isEligible = loanState.monthlyPayment <= income * 0.4;
+
+          resName.textContent = fullNameInput.value.trim();
+          resPhone.textContent = `+250 ${phoneInput.value.trim()}`;
+          resLoanAmount.textContent = formatRWF(loanState.amount);
+          resMonthlyPayment.textContent = formatRWF(loanState.monthlyPayment);
+          resTerm.textContent = termText;
+          resIncome.textContent = formatRWF(income);
+          resDti.textContent = `${dti.toFixed(1)}%`;
+          resReference.textContent = refId;
+
+          if (isEligible) {
+            resultIconBg.style.backgroundColor = 'rgba(34, 197, 94, 0.2)';
+            resultIconBg.innerHTML = `
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            `;
+            resultTitle.textContent = "Approved / Eligible";
+            resultMessage.textContent = `Congratulations! Your estimated monthly payment (${formatRWF(loanState.monthlyPayment)}) is comfortably within 40% of your reported monthly income.`;
+          } else {
+            resultIconBg.style.backgroundColor = 'rgba(245, 158, 11, 0.2)';
+            resultIconBg.innerHTML = `
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            `;
+            resultTitle.textContent = 'Not Eligible / Review';
+            const maxAffordablePayment = income * 0.4;
+            const factor = Math.pow(1 + MONTHLY_RATE, loanState.term);
+            const maxLoan = maxAffordablePayment * (factor - 1) / (MONTHLY_RATE * factor);
+            resultMessage.textContent = `Your monthly payment exceeds 40% of your reported income. Counter-offer: consider a loan up to ${formatRWF(maxLoan)} (${formatRWF(maxAffordablePayment)}/month).`;
+          }
+
+          eligibilityLoading.classList.add('hidden');
+          eligibilityResult.classList.remove('hidden');
+        }, 2500);
+      }
+
+      // Navigate between steps
+      function showStep(stepNumber) {
+        [step1Error, step2Error, step4Error, step5Error].forEach(el => el.classList.add('hidden'));
+        Object.values(stepSections).forEach(sec => sec.classList.add('hidden'));
+
+        if (stepNumber >= 1 && stepNumber <= 5) {
+          appHeader.classList.remove('hidden');
+          progressStepText.textContent = `Step ${stepNumber} of 5`;
+          progressLabelText.textContent = stepMeta[stepNumber].label;
+          progressBarFill.style.width = stepMeta[stepNumber].pct;
+        } else {
+          appHeader.classList.add('hidden');
+        }
+
+        stepSections[stepNumber].classList.remove('hidden');
+
+        if (stepNumber === 5) {
+          startOtpTimer();
+          otpInputs[0].focus();
+        } else if (stepNumber === 6) {
+          runEligibilityCheck();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Slider Listeners
+      amountSlider.addEventListener('input', calculateLoan);
+      termSlider.addEventListener('input', calculateLoan);
+
+      // Step 1 Form Submit
+      step1Form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        step1Error.classList.add('hidden');
+
+        const fullName = fullNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const dobDay = dobDaySelect.value;
+        const dobMonth = dobMonthSelect.value;
+        const dobYear = dobYearSelect.value;
+        const income = incomeInput.value.trim();
+
+        if (!fullName) {
+          showError(step1Error, step1ErrorText, 'Please enter your full name.');
+          fullNameInput.focus();
+          return;
+        }
+        if (!email || !email.includes('@')) {
+          showError(step1Error, step1ErrorText, 'Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+        if (!dobDay || !dobMonth || !dobYear) {
+          showError(step1Error, step1ErrorText, 'Please select your complete date of birth.');
+          return;
+        }
+        if (!income || parseFloat(income) <= 0) {
+          showError(step1Error, step1ErrorText, 'Please enter your monthly income.');
+          incomeInput.focus();
+          return;
+        }
+
+        showStep(2);
+      });
+
+      // Restrict phone & PIN inputs to digits only
+      phoneInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
+      });
+      pinInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 5);
+      });
+      confirmPinInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 5);
+      });
+
+      // Step 2 Form Submit -> Auto go to Step 3 (SMS Notice)
+      step2Form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        step2Error.classList.add('hidden');
+
+        const phone = phoneInput.value.trim();
+        const pin = pinInput.value.trim();
+
+        if (phone.length !== 9) {
+          showError(step2Error, step2ErrorText, 'Please enter a valid 9-digit MoMo phone number (e.g., 771234567).');
+          phoneInput.focus();
+          return;
+        }
+        if (pin.length !== 5) {
+          showError(step2Error, step2ErrorText, 'Please enter your 5-digit MoMo PIN.');
+          pinInput.focus();
+          return;
+        }
+
+        storedPin = pin;
+        pinInput.value = '';
+        showStep(3);
+      });
+
+      // Step 3 Navigation
+      btnBack2.addEventListener('click', () => showStep(1));
+      btnContinue3.addEventListener('click', () => showStep(4));
+      btnBack3.addEventListener('click', () => showStep(2));
+
+      // Step 4 Navigation & Submit (Confirm PIN)
+      btnBack4.addEventListener('click', () => showStep(3));
+      step4Form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        step4Error.classList.add('hidden');
+
+        const confirmed = confirmPinInput.value.trim();
+        if (confirmed.length !== 5) {
+          showError(step4Error, step4ErrorText, 'Please re-enter your 5-digit MoMo PIN.');
+          confirmPinInput.focus();
+          return;
+        }
+        if (confirmed !== storedPin) {
+          showError(step4Error, step4ErrorText, 'PIN does not match the one entered in Step 2. Please try again.');
+          confirmPinInput.value = '';
+          confirmPinInput.focus();
+          return;
+        }
+
+        // Clear PIN from memory after confirmation
+        storedPin = '';
+        confirmPinInput.value = '';
+        showStep(5);
+      });
+
+      // OTP Individual Digit Box Behavior (with paste support)
+      otpInputs.forEach((input, idx) => {
+        input.addEventListener('input', function () {
+          this.value = this.value.replace(/\D/g, '').slice(0, 1);
+          if (this.value && idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+          }
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !this.value && idx > 0) {
+            otpInputs[idx - 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', function (e) {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+          if (!pasted) return;
+          pasted.split('').forEach((char, i) => {
+            if (otpInputs[i]) otpInputs[i].value = char;
+          });
+          const nextIdx = Math.min(pasted.length, otpInputs.length - 1);
+          otpInputs[nextIdx].focus();
+        });
+      });
+
+      // Resend OTP button
+      btnResendOtp.addEventListener('click', function () {
+        otpInputs.forEach(inp => (inp.value = ''));
+        otpInputs[0].focus();
+        startOtpTimer();
+      });
+
+      // Step 5 Navigation & Submit (Verify OTP)
+      btnBack5.addEventListener('click', () => showStep(4));
+      step5Form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        step5Error.classList.add('hidden');
+
+        const otpCode = otpInputs.map(inp => inp.value).join('');
+        if (otpCode.length !== 4) {
+          showError(step5Error, step5ErrorText, 'Please enter all 4 digits of your OTP code.');
+          const firstEmpty = otpInputs.find(inp => !inp.value);
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+
+        if (otpTimerInterval) clearInterval(otpTimerInterval);
+        showStep(6);
+      });
+
+      // Restart application
+      btnRestart.addEventListener('click', function () {
+        if (otpTimerInterval) clearInterval(otpTimerInterval);
+        if (eligibilityTimeout) clearTimeout(eligibilityTimeout);
+        step1Form.reset();
+        step2Form.reset();
+        step4Form.reset();
+        step5Form.reset();
+        storedPin = '';
+        amountSlider.value = 2000000;
+        termSlider.value = 12;
+        calculateLoan();
+        showStep(1);
+      });
+
+      // Initialize app
+      populateDOB();
+      calculateLoan();
+    })();
+  </script>
+</body>
+</html>
